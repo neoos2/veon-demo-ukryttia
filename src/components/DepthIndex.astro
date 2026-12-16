@@ -1,0 +1,17 @@
+---
+// Signature: vertical index of the page strata. Marks «0…−7» are decorative (CSS ::before from data-v);
+// the layer name sits in the same row: always visible for the active mark, on hover/focus for the rest.
+import { LAYERS } from "../data/content";
+---
+<nav class="depth" aria-label="Шари сторінки" data-tone="light">
+  <ol class="depth__list">
+    {LAYERS.map((l, i) => (
+      <li>
+        <a class="depth__item" href={`#${l.id}`} data-depth={l.id} data-v={i === 0 ? "0" : `−${i}`} aria-current={i === 0 ? "true" : undefined}>
+          <span class="depth__label">{l.short}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <span class="depth__marker" aria-hidden="true" data-depth-marker></span>
+</nav>

@@ -1,0 +1,288 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import DepthIndex from "../components/DepthIndex.astro";
+import Mark from "../components/Mark.astro";
+import {
+  PHONE_MAIN, PHONE_ALT, EMAIL, SCHEDULE, GEO, LEGAL, EDRPOU, SOON, NAV,
+  DIRECTIONS, THREATS, KIT, FAQ, LOGOS,
+} from "../data/content";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+const H1 = "Проєктуємо, виготовляємо і будуємо укриття та бункери під ключ";
+const title = "Укриття та бункери під ключ у Києві та області — Ukryttia";
+const description = "Проєктування, виготовлення й будівництво укриттів, бункерів і безпечних кімнат. Базова модель 13 м² — від 28 000 $. 050 292 33 06";
+const OPEN = 2; // «Приватні будинки» — has the only confirmed price
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Ukryttia",
+      legalName: LEGAL.replace(/[«»]/g, ""),
+      telephone: [PHONE_MAIN.tel, PHONE_ALT.tel],
+      email: EMAIL,
+      areaServed: "Київ і Київська область",
+      foundingDate: "2019",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <DepthIndex />
+
+  <!-- 0 · hero -->
+  <Section id="hero" class="layer layer--0 hero" label="Початок" rec="GA-R002,GA-R003,MA-R005,SE-R001,SE-R002,SE-R003,SE-R004,W-R001,W-R002,W-R003,W-R006,W-R016">
+    <div class="wrap hero__grid">
+      <div class="hero__main">
+        <h1 class="hero__title">{H1}</h1>
+      </div>
+      <div class="hero__side">
+        <p class="hero__geo">Київ і область; замовлення з усіх контрольованих регіонів України.</p>
+        <a class="hero__phone" href={`tel:${PHONE_MAIN.tel}`}>
+          <span class="hero__tag">Основний номер</span>
+          <span class="hero__num">{PHONE_MAIN.text}</span>
+        </a>
+        <div class="actions">
+          <a class="btn btn--primary btn--wide" href={`tel:${PHONE_MAIN.tel}`}>
+            <span>Зателефонувати</span>
+            <span class="btn__sub">основний · {PHONE_MAIN.text}</span>
+          </a>
+          <a class="btn btn--ghost btn--wide" href={`mailto:${EMAIL}`}>Написати</a>
+        </div>
+      </div>
+    </div>
+    <div class="ground" aria-hidden="true"><span class="ground__line"></span></div>
+  </Section>
+
+  <!-- −1 · objects -->
+  <Section id="objects" class="layer layer--1" label="Для якого об'єкта" rec="W-R004">
+    <p class="stamp wrap" aria-hidden="true" data-v="−1">Об'єкти</p>
+    <div class="wrap">
+      <header class="layer__head">
+        <h2>Для якого об'єкта</h2>
+        <p class="layer__intro">Вісім напрямів за типом об'єкта. Оберіть свій — покажемо, що робимо саме для нього.</p>
+      </header>
+      <div class="objects" data-objects>
+        {DIRECTIONS.map((d, i) => (
+          <>
+            <h3 class="obj__head" style={`--row:${i + 1}`}>
+              <button class="obj__btn" type="button" id={`obj-btn-${i}`} aria-controls={`obj-panel-${i}`} aria-expanded={i === OPEN ? "true" : "false"} data-obj={i} data-v={String(i + 1).padStart(2, "0")}>
+                <span>{d.name}</span>
+              </button>
+            </h3>
+            <div class="obj__panel" id={`obj-panel-${i}`} role="region" aria-labelledby={`obj-btn-${i}`} data-obj-panel={i} data-open={i === OPEN ? "true" : "false"}>
+              <p class="obj__lead">{d.lead}</p>
+              <ul class="obj__does">
+                {d.does.map((x) => <li>{x}</li>)}
+              </ul>
+              <p class={i === OPEN ? "obj__cost obj__cost--price" : "obj__cost"}>{d.cost}</p>
+              <FutureLink note={SOON} class="more">Детальніше про напрям</FutureLink>
+            </div>
+          </>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- −2 · cost -->
+  <Section id="cost" class="layer layer--2" label="Вартість і терміни" rec="GA-R004,MA-R005,W-R005">
+    <p class="stamp wrap" aria-hidden="true" data-v="−2">Вартість</p>
+    <div class="wrap">
+      <header class="layer__head">
+        <h2>Вартість і терміни</h2>
+        <p class="layer__intro">Єдині цифри, які ми називаємо до обстеження. Вартість інших рішень залежить від складності й визначається після обстеження.</p>
+      </header>
+      <div class="figs" data-reveal>
+        <div class="fig fig--price">
+          <p class="fig__num"><span class="fig__pre">від</span><span class="fig__mask"><span>28 000 $</span></span></p>
+          <p class="fig__note">Базова модель укриття для сім'ї. Без доставки, складної гідроізоляції та підведення мереж.</p>
+        </div>
+        <div class="fig fig--area">
+          <p class="fig__num"><span class="fig__mask"><span>13 м²</span></span></p>
+          <p class="fig__note">Площа базової моделі для приватного будинку.</p>
+        </div>
+        <div class="fig fig--time">
+          <p class="fig__num"><span class="fig__mask"><span>2⁠–⁠4 міс.</span></span></p>
+          <p class="fig__note">Індивідуальне замовлення — зазвичай. Великі проєкти — понад 6 місяців.</p>
+        </div>
+        <div class="fig-cta" data-cost-cta>
+          <p>Розрахуємо ваш об'єкт після обстеження.</p>
+          <a class="btn btn--primary" href={`tel:${PHONE_MAIN.tel}`}>Зателефонувати</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- −3 · scope -->
+  <Section id="scope" class="layer layer--3" label="Що робимо">
+    <p class="stamp wrap" aria-hidden="true" data-v="−3">Що робимо</p>
+    <div class="wrap">
+      <header class="layer__head">
+        <h2>Що робимо</h2>
+        <p class="layer__intro">Повний цикл в одних руках: об'єднуємо виробничі, ЗБК та проєктно-будівельні компанії.</p>
+      </header>
+      <ol class="stages">
+        <li class="stage stage--1" data-v="01">
+          <h3>Проєктування</h3>
+          <p>Бомбосховища, укриття та кімнати безпеки — індивідуальні й типові проєкти з розрахунком під ділянку.</p>
+          <FutureLink note={SOON} class="more">Про проєктування</FutureLink>
+        </li>
+        <li class="stage stage--2" data-v="02">
+          <h3>Виготовлення</h3>
+          <p>Конструкції і модульні укриття на власних виробничих та ЗБК-підприємствах.</p>
+        </li>
+        <li class="stage stage--3" data-v="03">
+          <h3>Будівництво й монтаж</h3>
+          <p>Під ключ або як субпідрядник; монтаж готових модульних укриттів.</p>
+        </li>
+        <li class="stage stage--4" data-v="04">
+          <h3>Підсилення існуючих укриттів</h3>
+          <p>Підсилення конструкцій, гідроізоляція, вентиляція та підвищення класу укриття, яке у вас уже є.</p>
+        </li>
+        <li class="stage stage--5" data-v="05">
+          <h3>Додаткова комплектація</h3>
+          <p class="kit">
+            {KIT.map((k, i) => <><span>{k}</span>{i < KIT.length - 1 && <span class="kit__sep" aria-hidden="true">{"\u00a0/ "}</span>}</>)}
+          </p>
+          <FutureLink note={SOON} class="more">Уся комплектація</FutureLink>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <!-- −4 · protection -->
+  <Section id="protection" class="layer layer--4 dark" label="Від чого захищає">
+    <p class="stamp wrap" aria-hidden="true" data-v="−4">Захист</p>
+    <div class="wrap protection">
+      <header class="layer__head protection__head">
+        <h2>Від чого захищає</h2>
+        <p class="layer__intro">Призначення бомбосховища і укриття — захист людей від шести груп загроз.</p>
+      </header>
+      <ul class="threats">
+        {THREATS.map((t) => <li>{t}</li>)}
+      </ul>
+      <aside class="classes" aria-label="Класи захисту">
+        <h3>Класи захисту</h3>
+        <p><span class="classes__k">Класи укриттів</span><span class="classes__v">А-I…А-IV</span></p>
+        <p><span class="classes__k">Протирадіаційний захист</span><span class="classes__v">П-1…П-3</span></p>
+        <p class="classes__note">Клас захисту закладаємо в проєкт під ваш об'єкт.</p>
+      </aside>
+    </div>
+  </Section>
+
+  <!-- −5 · faq -->
+  <Section id="faq" class="layer layer--5 dark" label="Роз'яснення">
+    <p class="stamp wrap" aria-hidden="true" data-v="−5">Роз'яснення</p>
+    <div class="wrap faq">
+      <header class="layer__head faq__head">
+        <h2>Роз'яснення</h2>
+        <p class="layer__intro">Питання, які нам ставлять найчастіше.</p>
+        <FutureLink note={SOON} class="more">Усі 13 питань</FutureLink>
+      </header>
+      <div class="faq__list">
+        {FAQ.map((f, i) => (
+          <details class="qa" open={i === 0}>
+            <summary><h3>{f.q}</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- −6 · company -->
+  <Section id="company" class="layer layer--6 dark" label="Про компанію">
+    <p class="stamp wrap" aria-hidden="true" data-v="−6">Компанія</p>
+    <div class="wrap company">
+      <header class="layer__head">
+        <h2>Про компанію</h2>
+      </header>
+      <p class="company__lead">З 2019 року — декілька сотень завершених об'єктів, від дрібних до великих інфраструктурних.</p>
+      <div class="company__facts">
+        <p>Об'єднуємо виробничі, ЗБК та проєктно-будівельні компанії — тому проєктуємо, виготовляємо і будуємо самі.</p>
+        <p>Працюємо за досвідом Ізраїлю та США, у режимі повної конфіденційності.</p>
+        <p class="company__legal">{LEGAL}<br />ЄДРПОУ {EDRPOU}</p>
+        <FutureLink note={SOON} class="more">Галерея робіт</FutureLink>
+      </div>
+    </div>
+    <div class="partners">
+      <div class="wrap">
+        <h3 class="partners__title">Клієнти, партнери та друзі</h3>
+        <ul class="partners__list">
+          {LOGOS.map((l) => (
+            <li><img src={B + `img/${l.file}.webp`} alt={l.alt} width="300" height="150" loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- −7 · contacts -->
+  <Section id="contacts" class="layer layer--7 dark" label="Контакти">
+    <p class="stamp wrap" aria-hidden="true" data-v="−7">Контакти</p>
+    <div class="wrap contacts">
+      <header class="layer__head">
+        <h2>Контакти</h2>
+      </header>
+      <div class="contacts__main">
+        <p class="contacts__label">основний</p>
+        <a class="contacts__phone" href={`tel:${PHONE_MAIN.tel}`}>{PHONE_MAIN.text}</a>
+        <div class="actions actions--dark">
+          <a class="btn btn--primary" href={`tel:${PHONE_MAIN.tel}`}>Зателефонувати</a>
+          <a class="btn btn--ghost" href={`mailto:${EMAIL}`}>Написати</a>
+        </div>
+      </div>
+      <div class="contacts__grid">
+        <div class="contacts__cell">
+          <p class="contacts__label">Тел.: додатковий</p>
+          <p class="contacts__value"><a href={`tel:${PHONE_ALT.tel}`}>{PHONE_ALT.text}</a></p>
+        </div>
+        <div class="contacts__cell">
+          <p class="contacts__label">E-mail</p>
+          <p class="contacts__value contacts__value--mail"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        </div>
+        <div class="contacts__cell">
+          <p class="contacts__label">Графік</p>
+          <p class="contacts__value">{SCHEDULE}</p>
+        </div>
+        <div class="contacts__cell">
+          <p class="contacts__label">Географія</p>
+          <p class="contacts__value contacts__value--text">{GEO}</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+
+
+  <footer class="site-footer" slot="footer">
+    <div class="wrap site-footer__row">
+      <Mark class="mark--dark" />
+      <p class="site-footer__legal">{LEGAL} · ЄДРПОУ {EDRPOU}</p>
+      <nav aria-label="Розділи сторінки у футері">
+        <ul class="site-footer__nav">
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><FutureLink note={SOON}>RU</FutureLink></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <div class="dock" data-dock slot="footer">
+    <a class="btn btn--primary" href={`tel:${PHONE_MAIN.tel}`}>Зателефонувати</a>
+    <a class="btn btn--ghost" href={`mailto:${EMAIL}`}>Написати</a>
+  </div>
+
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</Base>

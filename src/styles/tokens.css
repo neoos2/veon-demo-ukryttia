@@ -1,0 +1,57 @@
+/* Hallmark · shape: stacked strata, 12-col 7/5 hero over a ground line · genre: modern-minimal · theme: custom · job: hire · idea: "Сторінка — спуск у ґрунт: кожен шар глибший і щільніший, у найглибшому — прямий контакт" · vibe: "інженерно, спокійно, матеріально, бетон і оливка"
+ * paper: #EFEEE9 → #17180F strata · accent: #FFC451 (action only) · display: Geologica · body: IBM Plex Sans · hero: sentence-case H1 standing on a 4px ground line, phone and call button at right, next layer peeking below · nav: sticky bar, tone follows layer · footer: inside the deepest layer · imagery: none (client mark + monochrome partner logos) · signature: depth index 0…−7 in the left field
+ * axes: light-to-dark strata/geometric grotesk/yellow signal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no photos by concept — numbers and strata carry the page */
+/* Client design tokens from design/concept.md (veon-concept colors/fonts). Breakpoints: 768 / 1024 / 1280 (used literally in media queries). */
+:root {
+  /* strata (light → deep) */
+  --stratum-0: #EFEEE9;
+  --stratum-1: #E4E3DC;
+  --stratum-2: #DCDBD2;
+  --stratum-3: #CFCEC3;
+  --stratum-4: #3A3C30;
+  --stratum-5: #2E3027;
+  --stratum-6: #25271E;
+  --stratum-7: #17180F;
+  /* text */
+  --ink: #1C1D17;
+  --ink-2: #4F5145;
+  --paper: #F1F0EA;
+  --paper-2: #B9B9AA;
+  --signal: #FFC451;
+
+  --color-bg: var(--stratum-0);
+  --color-text: var(--ink);
+  --color-accent: var(--signal);
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* type scale: 6 sizes (mobile → 1440) */
+  --fs-fig: clamp(3.5rem, 1.9rem + 6.6vw, 7.5rem);   /* 56 → 120 */
+  --fs-h1: clamp(2.125rem, 1.3rem + 3.6vw, 4.5rem);  /* 34 → 72 */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem); /* 28 → 44 */
+  --fs-h3: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);  /* 22 → 28 */
+  --fs-body: clamp(1.0625rem, 1.03rem + .1vw, 1.125rem); /* 17 → 18 */
+  --fs-small: .875rem;                                /* 14 */
+
+  /* spacing (multiples of 8) */
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s10: 5rem; --s16: 8rem;
+  --layer-pad: clamp(5rem, 3.6rem + 5.6vw, 8rem);    /* 80 → 128 */
+  --gutter: 1.25rem;
+  --space: var(--gutter);
+  --container: 1200px;
+  --index-w: 0px;
+  --header-h: 60px;
+
+  --line: 2px;
+  --ground: 4px;
+  --radius: 2px;
+  --btn-h: 52px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+}
+@media (min-width: 768px) { :root { --gutter: 1.5rem; } }
+@media (min-width: 1024px) { :root { --header-h: 72px; } }
+@media (min-width: 1280px) { :root { --index-w: 168px; } }

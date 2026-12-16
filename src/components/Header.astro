@@ -1,0 +1,50 @@
+---
+import Mark from "./Mark.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONE_MAIN, PHONE_ALT, EMAIL, SOON } from "../data/content";
+---
+<header class="site-header" data-tone="light">
+  <div class="wrap site-header__row">
+    <Mark />
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="site-header__phone">
+      <span class="label">Тел.:</span>
+      <a href={`tel:${PHONE_MAIN.tel}`}>{PHONE_MAIN.text}</a>
+    </p>
+    <a class="btn btn--primary btn--sm site-header__cta" href={`tel:${PHONE_MAIN.tel}`}>Зателефонувати</a>
+    <a class="icon-btn site-header__call" href={`tel:${PHONE_MAIN.tel}`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span class="visually-hidden">Зателефонувати</span>
+    </a>
+    <button class="icon-btn site-header__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+      <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+  <div class="strip" aria-hidden="true"><span class="strip__bar" data-strip></span></div>
+</header>
+
+<div class="menu" id="menu" hidden data-menu>
+  <div class="menu__top wrap">
+    <Mark />
+    <button class="icon-btn menu__close" type="button" data-menu-close>
+      <span class="cross" aria-hidden="true"></span>
+      <span class="visually-hidden">Закрити меню</span>
+    </button>
+  </div>
+  <nav class="menu__nav wrap" aria-label="Меню">
+    <ul>
+      {NAV.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      <li><FutureLink note={SOON} class="menu__lang">RU — російська версія</FutureLink></li>
+    </ul>
+  </nav>
+  <div class="menu__contacts wrap">
+    <p class="contact-line"><span class="label">основний</span><a href={`tel:${PHONE_MAIN.tel}`}>{PHONE_MAIN.text}</a></p>
+    <p class="contact-line"><span class="label">Тел.: додатковий</span><a href={`tel:${PHONE_ALT.tel}`}>{PHONE_ALT.text}</a></p>
+    <p class="contact-line"><span class="label">E-mail</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+  </div>
+</div>
